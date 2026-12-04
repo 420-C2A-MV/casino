@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="teste.css">
+    <title>Pyramide</title> 
+
+</head>
+
+<body class="plinko-page">
+    <div class="top-banner">MODE DÉMO GRATUIT • JEUX D'ARCADE NÉON</div>
+    <div class="neon-line"></div>
+
+    <header class="main-header">
+        <a class="brand" href="acceuille.html">
+            <span class="brand-name">junior<span> casino</span></span>
+            <span class="brand-signature">PLINKO &amp; SLOTS</span>
+        </a>
+
+        <nav class="nav-tabs" aria-label="Navigation principale">
+            <a href="acceuille.html">Accueil</a>
+            <a href="machine_a_sous.html">Slots</a>
+            <a class="active" href="menu.html">Menu</a>
+        </nav>
+
+        <div class="balance-pill">
+            Solde : <span id="balance">1000</span> $
+        </div>
+    </header>
+
+    <main class="plinko-layout">
+        <section class="controls-panel" aria-label="Paramètres de mise">
+            <span class="panel-kicker">PARAMÈTRES</span>
+            <h2>Lâcher de bille</h2>
+
+            <label class="field-label" for="betInput">Mise ($)</label>
+            <div class="bet-row">
+                <input id="betInput" type="number" min="10" max="1000" step="10" value="50" />
+                <button type="button" class="chip-btn" data-bet="25">25$</button>
+                <button type="button" class="chip-btn" data-bet="100">100$</button>
+                <button type="button" class="chip-btn" data-bet="half">1/2</button>
+                <button type="button" class="chip-btn" data-bet="max">Max</button>
+            </div>
+
+            <label class="field-label" for="riskSelect">Niveau de risque</label>
+            <select id="riskSelect" class="select-input">
+                <option value="low">Faible (plus régulier)</option>
+                <option value="medium" selected>Moyen (équilibré)</option>
+                <option value="high">Élevé (gros multiplicateurs aux bords)</option>
+            </select>
+
+            <label class="field-label" for="rowsSelect">Nombre de rangées</label>
+            <select id="rowsSelect" class="select-input">
+                <option value="8">8 rangées</option>
+                <option value="10" selected>10 rangées</option>
+                <option value="20">20 rangées</option>
+                <option value="30">30 rangées</option>
+            </select>
+
+            <button id="dropBtn" type="button" class="drop-btn">LÂCHER UNE BILLE</button>
+
+            <div id="statusMessage" class="status-message" aria-live="polite">
+                Choisis ta mise et lâche une bille.
+            </div>
+
+            <div class="history-box">
+                <div class="history-title">Derniers gains</div>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </section>
+
+        <section class="board-panel" aria-label="Plateau de jeu Plinko">
+            <canvas id="plinkoCanvas" width="660" height="560"></canvas>
+            <div id="bucketsRow" class="buckets-row"></div>
+        </section>
+    </main>
+
+    
+
+
+<script src="scripte_pyramide.js"></script>
+
+</body>
+</html>

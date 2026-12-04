@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Junior casino</title>
+    <link rel="stylesheet" href="teste.css">
+</head>
+<body class="menu-page">
+    <div class="top-banner">Il n’y a pas d’âge pour perdre votre argent</div>
+    <div class="neon-line"></div>
+
+    <header class="main-header">
+        <a class="brand" href="acceuille.html">
+            <span class="brand-name"><span>junior</span> casino</span>
+            <span class="brand-signature">PLAISIR. ARGENT. DÉPENDANCE</span>
+        </a>
+
+        <nav class="nav-tabs" aria-label="Navigation principale">
+            <a href="acceuille.html">acceuil</a>
+            <a class="active" href="menu.html">menu</a>
+            <a href="#games">jeux</a>
+        </nav>
+    </header>
+
+    <main class="menu-catalog" id="games">
+        <section class="menu-heading" aria-labelledby="menu-title">
+            <div>
+                <p class="section-kicker">L’UNIVERS JUNIOR CASINO</p>
+                <h1 id="menu-title">À chaque jeu, ses règles.</h1>
+                <p class="menu-description">Découvrez nos quatre jeux et retrouvez les règles de chacun.</p>
+            </div>
+            <div class="game-count">4 JEUX</div>
+        </section>
+
+        <div class="menu-grid">
+            <article class="menu-game-card">
+                <a class="menu-card-visual" href="machine_a_sous.html">
+                    <img src="assets/menu-machine.png" alt="Machine à sous">
+                    <span class="card-tag lime-tag">1 / LA MACHINE À SOUS</span>
+                </a>
+                <div class="menu-card-rules">
+                    <h2>Machine à sous</h2>
+                    <p class="rules-label lime-text">LES RÈGLES DU JEU</p>
+                    <div class="rules-box">
+                        <p>Déroulement : Appuyer sur le bouton</p>
+                        <p>Conditions de gain : Avoir 3 symboles identiques ou plus.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="menu-game-card" id="roulette">
+                <a class="menu-card-visual" href="#roulette">
+                    <img src="assets/menu-roulette.png" alt="Roulette">
+                    <span class="card-tag pink-tag">2 / LA ROUELETTE</span>
+                </a>
+                <div class="menu-card-rules">
+                    <h2>Roulette</h2>
+                    <p class="rules-label pink-text">LES RÈGLES DU JEU</p>
+                    <div class="rules-box">
+                        <p>Déroulement : Miser votre argent sur des couleurs, nombres ou autres</p>
+                        <p>Conditions de gain : La bille tombe sur la case que vous avez misée</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="menu-game-card">
+                <a class="menu-card-visual" href="pyramide.html">
+                    <img src="assets/menu-pyramide.png" alt="Pyramide à balle">
+                    <span class="card-tag purple-tag">3 / PYRAMIDE À BALLE</span>
+                </a>
+                <div class="menu-card-rules">
+                    <h2>Pyramide à balle</h2>
+                    <p class="rules-label purple-text">LES RÈGLES DU JEU</p>
+                    <div class="rules-box">
+                        <p>Déroulement : Faite tomber une bille</p>
+                        <p>Conditions de gain : Plus la bille tombe sur une case éloignée du centre, plus vous gagnez d’argent</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="menu-game-card" id="roulette-russe">
+                <a class="menu-card-visual" href="#roulette-russe">
+                    <img src="assets/menu-roulette-russe.png" alt="Roulette russe">
+                    <span class="card-tag orange-tag">4 / ROULETTE RUSSE</span>
+                </a>
+                <div class="menu-card-rules">
+                    <h2>Roulette russe</h2>
+                    <p class="rules-label orange-text">LES RÈGLES DU JEU</p>
+                    <div class="rules-box">
+                        <p>Déroulement : Pointer votre fusil vers vous ou vers votre adversaire. Si vous vous tirez dessus et que c’est un blanc, vous pouvez rejouer votre tour</p>
+                        <p>Conditions de gain : Vous tuez ou votre adversaire se tue</p>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <footer class="menu-footer">JUNIOR CASINO / NOS JEUX</footer>
+    </main>
+</body>
+</html>
