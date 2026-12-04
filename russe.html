@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#110A24">
+	<title>Roulette russe | Junior Casino</title>
+	<link rel="stylesheet" href="russe.css">
+	<script src="russe.js" defer></script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="age-banner"><div>Il n’y a pas d’âge pour perdre votre argent</div></div>
+		<div class="topbar">
+			<a class="brand" href="#accueil" aria-label="Junior Casino, accueil">
+				<span class="brand-name"><span>junior</span> casino</span>
+				<small>PLAISIR. ARGENT. DÉPENDANCE</small>
+			</a>
+			<nav class="main-nav" aria-label="Navigation principale">
+				<a href="#accueil">accueil</a>
+				<a href="#menu">menu</a>
+				<a class="active" href="#jeu" aria-current="page">jeux</a>
+			</nav>
+		</div>
+	</header>
+
+	<main id="jeu">
+		<section class="game-heading" aria-labelledby="page-title">
+			<div>
+				<p class="eyebrow">TABLE INTERDITE <span></span> 6 CHAMBRES</p>
+				<h1 id="page-title">La roulette russe</h1>
+			</div>
+			<p class="heading-note">Une balle réelle. Cinq fausses balles.<br>À vous de tenter votre chance.</p>
+		</section>
+
+		<section class="game-layout" aria-label="Jeu de roulette russe">
+			<div class="table-panel">
+				<div class="table-topline">
+					<div class="table-label"><span class="live-dot"></span> TABLE OUVERTE</div>
+					<div class="round-label">DUEL <span>·</span> JOUEUR CONTRE BOT</div>
+				</div>
+
+				<div class="duel-stage">
+					<div class="fighter player-fighter">
+						<div class="avatar player-avatar" aria-hidden="true">J</div>
+						<div>
+							<h2>Vous</h2>
+							<div class="chamber-track" id="player-chambers" aria-label="Chambres du revolver du joueur"></div>
+						</div>
+					</div>
+
+					<div class="versus" aria-hidden="true"><span>VS</span></div>
+
+					<div class="fighter bot-fighter">
+						<div class="avatar bot-avatar" aria-hidden="true">BOT</div>
+						<div>
+							<h2>Le bot</h2>
+							<div class="chamber-track" id="bot-chambers" aria-label="Chambres du revolver du bot"></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="revolver-stage">
+					<div class="duel-weapons" aria-hidden="true">
+						<div class="revolver player-revolver" id="player-revolver">
+							<div class="gun-barrel"></div><div class="gun-sight"></div>
+							<div class="gun-frame">
+								<div class="gun-cylinder" id="player-gun-cylinder">
+									<span></span><span></span><span></span><span></span><span></span><span></span>
+									<div class="cylinder-pin"></div>
+								</div>
+								<div class="trigger-guard"><div class="trigger"></div></div>
+							</div>
+							<div class="gun-grip"><span></span></div>
+						</div>
+
+						<div class="revolver bot-revolver" id="bot-revolver">
+							<div class="gun-barrel"></div><div class="gun-sight"></div>
+							<div class="gun-frame">
+								<div class="gun-cylinder" id="bot-gun-cylinder">
+									<span></span><span></span><span></span><span></span><span></span><span></span>
+									<div class="cylinder-pin"></div>
+								</div>
+								<div class="trigger-guard"><div class="trigger"></div></div>
+							</div>
+							<div class="gun-grip"><span></span></div>
+						</div>
+					</div>
+					<div class="game-message" id="game-message" aria-live="polite">Placez votre mise pour commencer</div>
+				</div>
+
+				<div class="action-area">
+					<div class="betting-caption">
+						<div><h2>Votre mise</h2><p>Si vous gagnez, vous recevez le double de la mise.</p></div>
+						<div class="bet-options" aria-label="Montant de la mise">
+							<button class="chip selected" type="button" data-bet="10" aria-pressed="true">10</button>
+							<button class="chip" type="button" data-bet="25" aria-pressed="false">25</button>
+							<button class="chip" type="button" data-bet="50" aria-pressed="false">50</button>
+							<button class="chip" type="button" data-bet="100" aria-pressed="false">100</button>
+						</div>
+					</div>
+
+					<div class="action-buttons">
+						<button class="start-button" id="start-button" type="button">Commencer la partie</button>
+						<button class="action-button self-button" id="shoot-self" type="button" disabled><span>↻</span> Tirer sur moi</button>
+						<button class="action-button bot-button" id="shoot-bot" type="button" disabled><span>⌖</span> Tirer sur le bot</button>
+					</div>
+				</div>
+			</div>
+
+			<aside class="side-panel" aria-label="Votre partie">
+				<div class="balance-block">
+					<span class="eyebrow">VOTRE SOLDE</span>
+					<div class="balance-value"><span class="coin-icon" aria-hidden="true">✦</span><strong id="balance">1 000</strong><small>jetons</small></div>
+					<div class="balance-rule"></div>
+					<div class="balance-meta"><span>Mise du duel</span><strong id="wager">0 jeton</strong></div>
+				</div>
+
+				<div class="round-block">
+					<div class="round-heading"><h2>Déroulement</h2><span id="round-number">—</span></div>
+					<ul class="event-list" id="event-list" aria-live="polite"><li class="empty-event">La partie n’a pas commencé</li></ul>
+				</div>
+
+				<div class="rules-block">
+					<h3>RÈGLES DU DUEL</h3>
+					<div><span>Arme</span><strong>1 balle réelle / 5 fausses</strong></div>
+					<div><span>Fausse balle sur vous</span><strong>Vous rejouez</strong></div>
+					<div><span>Fausse balle sur le bot</span><strong>Tour du bot</strong></div>
+					<div><span>Bot touché</span><strong>Gain ×2</strong></div>
+					<div><span>Vous touché</span><strong>Mise perdue</strong></div>
+				</div>
+			</aside>
+		</section>
+	</main>
+</body>
+</html>

@@ -1,0 +1,317 @@
+:root {
+	color-scheme: dark;
+	--felt-deep: #110A24;
+	--panel: #170D25;
+	--gold: #D8FF00;
+	--cream: #F7F2FC;
+	--muted: #A99DB7;
+	--line: rgba(185, 143, 214, 0.2);
+	--red: #A9363D;
+	font-family: Inter, "Segoe UI", sans-serif;
+	background: var(--felt-deep);
+	color: var(--cream);
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--felt-deep); }
+button, a { font: inherit; }
+button { color: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.age-banner { min-height: 34px; background: linear-gradient(100deg, #7A1FE0, #D426B6); color: #fff; font-size: 9px; }
+.age-banner > div { max-width: 1200px; margin: 0 auto; padding: 9px 36px 8px; }
+.topbar { max-width: 1200px; height: 112px; margin: 0 auto; padding: 0 36px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.brand { display: flex; flex-direction: column; color: var(--cream); text-decoration: none; line-height: 1; }
+.brand-name { font-size: 24px; font-weight: 750; }
+.brand-name span { color: var(--gold); }
+.brand small { margin-top: 5px; color: #b5a9c1; font-size: 8px; letter-spacing: 1.1px; }
+.main-nav { display: flex; align-items: center; gap: 3px; padding: 5px; border: 1px solid rgba(183,139,213,.18); border-radius: 12px; background: #0c0715; }
+.main-nav a { min-width: 82px; height: 40px; padding: 0 17px; display: grid; place-items: center; border-radius: 8px; color: #e6deed; text-decoration: none; font-size: 13px; font-weight: 600; }
+.main-nav a.active, .main-nav a.active:hover { color: #17121e; background: var(--gold); }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(216,255,0,.7); }
+
+main { max-width: 1272px; margin: 0 auto; padding: 36px 36px 72px; }
+.game-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 28px; animation: appear .55s ease-out both; }
+.eyebrow { margin: 0; color: var(--gold); font: 10px Arial, sans-serif; letter-spacing: 2px; }
+.game-heading .eyebrow { display: flex; align-items: center; gap: 10px; }
+.game-heading .eyebrow span { width: 20px; height: 1px; background: var(--gold); }
+h1 { margin: 9px 0 0; font-size: 40px; line-height: 1.1; }
+.heading-note { margin: 0 2px 3px 20px; color: #bcb2c8; font-size: 14px; line-height: 1.65; text-align: right; }
+.game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 315px; align-items: start; gap: 20px; animation: appear .65s .08s ease-out both; }
+.table-panel, .side-panel { border: 1px solid rgba(175,125,208,.22); border-radius: 12px; background: var(--panel); box-shadow: 0 14px 40px rgba(0,0,0,.22); }
+.table-panel { min-width: 0; overflow: hidden; }
+.table-topline { min-height: 42px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: #130B20; }
+.table-label, .round-label { display: flex; align-items: center; gap: 9px; color: #e1d8ea; font: 9px Arial, sans-serif; letter-spacing: 1.5px; }
+.round-label { color: #aa9bb8; }
+.round-label span { color: var(--gold); }
+
+/* En-tête duel avec indicateurs de balles */
+.duel-stage {
+	min-height: 178px;
+	display: grid;
+	grid-template-columns: 1fr 58px 1fr;
+	align-items: center;
+	padding: 18px 28px;
+	background: radial-gradient(ellipse at center, rgba(105,40,153,.22), transparent 60%), #160D23;
+}
+.fighter {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+.player-fighter { text-align: left; }
+.bot-fighter {
+	flex-direction: row-reverse;
+	text-align: right;
+}
+.avatar {
+	width: 64px;
+	height: 64px;
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	border: 1px solid rgba(216,255,0,.48);
+	border-radius: 50%;
+	color: var(--gold);
+	background: #251735;
+	font-size: 20px;
+	font-weight: 800;
+}
+.bot-avatar {
+	color: #f0ddff;
+	border-color: rgba(212,38,182,.6);
+	font-size: 12px;
+}
+.fighter h2 {
+	margin: 0 0 8px;
+	font-size: 16px;
+}
+.chamber-track {
+	display: flex;
+	gap: 5px;
+}
+.bot-fighter .chamber-track {
+	justify-content: flex-end;
+}
+.chamber {
+	width: 13px;
+	height: 13px;
+	border: 1px solid #806892;
+	border-radius: 50%;
+	background: #251735;
+	transition: .18s ease;
+}
+.chamber.live {
+	border-color: #e55a61;
+	background: var(--red);
+	box-shadow: 0 0 8px rgba(169,54,61,.7);
+}
+.chamber.used {
+	border-color: #777;
+	background: #777;
+}
+.versus {
+	display: grid;
+	place-items: center;
+}
+.versus span {
+	width: 42px;
+	height: 42px;
+	display: grid;
+	place-items: center;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	color: var(--gold);
+	background: #100919;
+	font: 10px Arial, sans-serif;
+	letter-spacing: 1px;
+}
+
+/* Orientation indépendante des deux armes, sans déplacement */
+.bot-revolver {
+	order: 1;
+	transform: scale(.62);
+	transform-origin: left center;
+}
+.player-revolver {
+	order: 2;
+	transform: scale(.62);
+	transform-origin: right center;
+}
+
+/* Orientation finale : la gauche regarde à gauche */
+.duel-weapons .bot-revolver {
+	transform: scale(.62) scaleX(-1) !important;
+	transform-origin: left center;
+}
+.duel-weapons .player-revolver {
+	transform: scale(.62) !important;
+	transform-origin: right center;
+}
+@media (max-width:760px){
+	.duel-weapons .bot-revolver { transform: scale(.52) scaleX(-1) !important; }
+	.duel-weapons .player-revolver { transform: scale(.52) !important; }
+}
+@media (max-width:520px){
+	.duel-weapons .bot-revolver { transform: scale(.43) scaleX(-1) !important; }
+	.duel-weapons .player-revolver { transform: scale(.43) !important; }
+}
+
+@media (max-width:760px){
+	.duel-stage { grid-template-columns: 1fr 38px 1fr; padding: 12px 10px; }
+	.avatar { width: 48px; height: 48px; }
+	.versus span { width: 34px; height: 34px; }
+	.bot-revolver { transform: scale(.52); }
+	.player-revolver { transform: scale(.52) scaleX(-1); }
+}
+@media (max-width:520px){
+	.duel-stage { min-height: 152px; }
+	.fighter { gap: 7px; }
+	.avatar { width: 44px; height: 44px; }
+	.bot-revolver { transform: scale(.43); }
+	.player-revolver { transform: scale(.43) scaleX(-1); }
+}
+
+.revolver-stage {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	height: 260px;
+	min-height: 260px;
+	overflow: hidden;
+	padding-top: 4px;
+}
+.duel-weapons {
+	width: 620px;
+	max-width: calc(100% - 16px);
+	height: 178px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.duel-weapons .revolver {
+	width: 360px;
+	height: 160px;
+	flex: 0 0 280px;
+}
+.player-revolver {
+	order: 2;
+	transform: scale(.62);
+	transform-origin: right center;
+}
+.bot-revolver {
+	order: 1;
+	transform: scale(.62) scaleX(-1);
+	transform-origin: left center;
+}
+.player-revolver.fire,
+.bot-revolver.fire {
+	animation: recoil .42s ease;
+}
+.game-message {
+	height: 32px;
+	min-height: 32px;
+	margin: 0;
+	font-size: 12px;
+	line-height: 32px;
+	text-align: center;
+}
+.event-list {
+	min-height: 72px;
+	max-height: 150px;
+}
+.event-item {
+	padding: 5px 0;
+	font-size: 9px;
+	line-height: 1.25;
+	white-space: normal;
+}
+.empty-event {
+	font-size: 10px;
+}
+.demo-note,
+footer {
+	display: none !important;
+}
+
+@media (max-width:760px){
+	.duel-weapons { width: 480px; }
+	.duel-weapons .revolver { flex-basis: 240px; }
+	.player-revolver { transform: scale(.52); }
+	.bot-revolver { transform: scale(.52) scaleX(-1); }
+}
+@media (max-width:520px){
+	.revolver-stage { height: 220px; min-height: 220px; }
+	.duel-weapons { width: 330px; max-width: 100%; height: 150px; }
+	.duel-weapons .revolver { flex-basis: 165px; }
+	.player-revolver { transform: scale(.43); }
+	.bot-revolver { transform: scale(.43) scaleX(-1); }
+}
+
+.revolver-stage { height: 248px; min-height: 248px; justify-content: flex-start; padding-top: 14px; }
+.revolver { width: 360px; height: 160px; flex: 0 0 160px; transform: scale(.88); transform-origin: center top; filter: drop-shadow(0 12px 13px rgba(0,0,0,.48)); }
+.gun-barrel { position: absolute; z-index: 1; left: 12px; top: 34px; width: 224px; height: 46px; clip-path: polygon(0 14%,91% 14%,100% 38%,100% 65%,91% 86%,0 86%); background: linear-gradient(180deg,#81778a 0%,#4a4251 23%,#25212a 58%,#121016 100%); }
+.gun-barrel::before { content:""; position:absolute; left:8px; top:7px; width:205px; height:7px; border-radius:50%; background:rgba(255,255,255,.10); }
+.gun-barrel::after { content:""; position:absolute; right:-3px; top:14px; width:10px; height:18px; border-radius:2px; background:#09080b; box-shadow:inset 2px 0 2px #68616d; }
+.gun-sight { position:absolute; z-index:3; left:18px; top:24px; width:10px; height:16px; border-radius:3px 3px 0 0; background:#77707d; box-shadow:inset 0 2px 2px #aaa2ae; }
+.gun-frame { position:absolute; z-index:2; left:205px; top:31px; width:100px; height:96px; border-radius:16px 18px 8px 12px; background:linear-gradient(135deg,#716878 0%,#3d3743 38%,#17151b 80%,#0d0c10 100%); box-shadow:inset 3px 3px 5px rgba(255,255,255,.10),0 5px 10px rgba(0,0,0,.45); }
+.gun-cylinder { position:absolute; z-index:5; left:-16px; top:12px; width:82px; height:82px; border:4px solid #77717d; border-radius:50%; background:radial-gradient(circle,#151219 0 12%,#25212a 13% 24%,#77717d 25% 29%,#302b35 30% 58%,#121015 59% 67%,#68616e 68% 72%,#242129 73%); box-shadow:inset 0 0 9px #09080b,0 5px 9px rgba(0,0,0,.55); }
+.gun-cylinder span { width:11px; height:11px; position:absolute; z-index:2; border:2px solid #17141a; border-radius:50%; background:#08070a; }
+.gun-cylinder span:nth-child(1){left:32px;top:7px}.gun-cylinder span:nth-child(2){right:9px;top:21px}.gun-cylinder span:nth-child(3){right:9px;bottom:12px}.gun-cylinder span:nth-child(4){left:32px;bottom:5px}.gun-cylinder span:nth-child(5){left:8px;bottom:16px}.gun-cylinder span:nth-child(6){left:8px;top:21px}
+.cylinder-pin { width:16px; height:16px; position:absolute; z-index:3; left:30px; top:30px; border:3px solid #3d3941; border-radius:50%; background:#16131a; }
+.trigger-guard { position:absolute; z-index:1; left:42px; top:68px; width:48px; height:50px; border:7px solid #625b67; border-top:0; border-radius:0 0 34px 34px; }
+.trigger { width:7px; height:31px; position:absolute; left:20px; top:-8px; transform:rotate(-14deg); border-radius:4px; background:#0e0c11; }
+.gun-grip { position:absolute; z-index:1; left:238px; top:106px; width:72px; height:54px; transform:rotate(-11deg); clip-path:polygon(11% 0,82% 0,100% 100%,13% 88%,0 34%); background:linear-gradient(135deg,#493449,#1d1421 72%,#100b13); border:2px solid #6d416d; }
+.gun-grip span { position:absolute; inset:8px 12px 7px 16px; background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(216,255,0,.09) 8px 9px); }
+.revolver.fire .gun-barrel::after { animation:muzzle .42s ease; }
+.game-message { height:24px; min-height:24px; margin:0 12px; line-height:24px; }
+
+.action-area { padding: 20px clamp(14px, 2.5vw, 30px) 27px; border-top: 1px solid rgba(190,89,221,.28); background: linear-gradient(145deg, #1B102A, #160D23 68%, #130B20); }
+.betting-caption { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.betting-caption h2, .round-heading h2 { margin: 0; font-size: 20px; font-weight: 400; }
+.betting-caption p { margin: 4px 0 0; color: #afa3bb; font: 11px Arial, sans-serif; }
+.bet-options { display: flex; gap: 7px; }
+.chip { width: 42px; height: 42px; padding: 0; border: 1px solid #69477b; border-radius: 50%; color: #f1e9f8; background: #271735; cursor: pointer; font: 11px Arial, sans-serif; }
+.chip.selected { border-color: var(--gold); color: #17121e; background: var(--gold); box-shadow: 0 0 0 3px rgba(216,255,0,.12); }
+.action-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.action-buttons button { min-height: 46px; border: 1px solid #704986; cursor: pointer; transition: .15s ease; }
+.start-button { color: #17121e; background: var(--gold); font-weight: 800; }
+.self-button, .bot-button { background: #261533; }
+.self-button span, .bot-button span { margin-right: 6px; color: var(--gold); }
+.bot-button { border-color: #a93667; }
+.action-buttons button:disabled { opacity: .38; cursor: not-allowed; }
+.action-buttons button:not(:disabled):hover { filter: brightness(1.16); transform: translateY(-1px); }
+
+.side-panel { padding: 22px 21px 18px; }
+.balance-value { display: flex; align-items: baseline; gap: 9px; margin: 12px 0 16px; }
+.balance-value strong { color: var(--gold); font-size: 38px; font-weight: 400; line-height: 1; }
+.balance-value small { color: #b5a9c0; font: 11px Arial, sans-serif; }
+.coin-icon { align-self: center; color: var(--gold); }
+.balance-rule { height: 1px; background: var(--line); }
+.balance-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; color: #b5a9c0; font: 11px Arial, sans-serif; }
+.balance-meta strong { color: var(--cream); font-weight: 400; }
+.round-block { padding: 24px 0 18px; }
+.round-heading { display: flex; align-items: center; justify-content: space-between; }
+.round-heading > span { min-width: 23px; height: 1px; background: var(--line); }
+.round-label { display: flex; align-items: center; gap: 9px; color: #e1d8ea; font: 9px Arial, sans-serif; letter-spacing: 1.5px; }
+.round-label { color: #aa9bb8; }
+.round-label span { color: var(--gold); }
+
+.game-layout { grid-template-columns: minmax(0,1fr) 315px; }
+.rules-block div { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; margin:9px 0; line-height:1.35; font-size:9px; }
+.rules-block div strong { max-width:58%; text-align:right; white-space:normal; }
+.side-panel { padding-inline:21px; }
+@media (max-width:980px){ .game-layout { grid-template-columns:minmax(0,1fr) 285px; } }
+@media (max-width:760px){ .game-layout { grid-template-columns:1fr; } }
+
+.duel-weapons .bot-revolver {
+	position: relative;
+	left: 160px;
+}
+@media (max-width:760px){
+	.duel-weapons .bot-revolver { left: 147px; }
+}
+@media (max-width:520px){
+	.duel-weapons .bot-revolver { left: 137px; }
+}
