@@ -2,6 +2,14 @@ const symbols = ["🍒", "🍋", "🔔", "⭐", "💎", "7️⃣"];
         let balance = 100;
         const costPerSpin = 10;
 
+        function updateDisplayedBalance() {
+            const mainBalance = document.getElementById("mainBalance");
+            if (mainBalance) mainBalance.innerText = balance;
+
+            const balanceElement = document.getElementById("balance");
+            if (balanceElement) balanceElement.innerText = balance;
+        }
+
         function spin() {
             if (balance < costPerSpin) {
                 document.getElementById("message").innerText = "❌ Vous n'avez plus assez de jetons !";
@@ -10,8 +18,8 @@ const symbols = ["🍒", "🍋", "🔔", "⭐", "💎", "7️⃣"];
             }
 
             balance -= costPerSpin;
-            document.getElementById("balance").innerText = balance;
-            
+            updateDisplayedBalance();
+
             const btn = document.getElementById("spinBtn");
             btn.disabled = true;
             document.getElementById("message").innerText = "Ça tourne...";
@@ -69,13 +77,13 @@ const symbols = ["🍒", "🍋", "🔔", "⭐", "💎", "7️⃣"];
                 if (s1 === "7️⃣" || s1 === "💎") winAmount = 500; // Gros lot pour les symboles rares
                 
                 balance += winAmount;
-                document.getElementById("balance").innerText = balance;
+                updateDisplayedBalance();
                 msg.innerText = `🎉 JACKPOT ! Vous gagnez ${winAmount} jetons !`;
                 msg.style.color = "#4cd137";
             } else if (hasFourMatching) {
                 const winAmount = 105;
                 balance += winAmount;
-                document.getElementById("balance").innerText = balance;
+                updateDisplayedBalance();
                 msg.innerText = `🎉 4 symboles identiques ! Vous gagnez ${winAmount} jetons !`;
                 msg.style.color = "#4cd137";
             
@@ -84,7 +92,7 @@ const symbols = ["🍒", "🍋", "🔔", "⭐", "💎", "7️⃣"];
             )) {
                 const winAmount = 15;
                 balance += winAmount;
-                document.getElementById("balance").innerText = balance;
+                updateDisplayedBalance();
                 msg.innerText = `🎉 3 symboles identiques ! Vous gagnez ${winAmount} jetons !`;
                 msg.style.color = "#4cd137";
             } else {

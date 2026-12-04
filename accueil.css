@@ -1,0 +1,829 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --ink: #110a24;
+    --ink-2: #1d1130;
+    --purple: #6933c7;
+    --pink: #ff62c9;
+    --magenta: #c929ae;
+    --lime: #dfff00;
+    --border: #50316f;
+    --lilac: #c7b4df;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.plinko-page {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    color: #ffffff;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(223, 255, 0, 0.1), transparent 26%),
+        radial-gradient(circle at 85% 15%, rgba(201, 41, 174, 0.18), transparent 28%),
+        linear-gradient(135deg, #080b1c 0%, #17133d 55%, #110a24 100%);
+}
+
+.top-banner {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    padding: 0 36px;
+    background: linear-gradient(90deg, #6f21d9, #c527a1);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.neon-line {
+    height: 3px;
+    background: linear-gradient(90deg, #dfff00, #b849ff, #ff329a);
+}
+
+.main-header {
+    min-height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px 36px;
+    background: linear-gradient(90deg, #110a24, #281050);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.brand-name {
+    display: block;
+    font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1px;
+}
+
+.brand-name span {
+    color: var(--lime);
+}
+
+.brand-signature {
+    display: block;
+    margin-top: 2px;
+    color: #c4a8eb;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #10091f;
+}
+
+.nav-tabs a {
+    height: 40px;
+    display: grid;
+    place-items: center;
+    padding: 0 22px;
+    border-radius: 10px;
+    color: #e7ddf7;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-tabs a.active {
+    background: var(--lime);
+    color: #180d27;
+}
+
+.balance-pill {
+    padding: 11px 18px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #10091f;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.balance-pill span {
+    color: var(--lime);
+}
+
+.plinko-layout {
+    width: min(1180px, calc(100% - 48px));
+    margin: 28px auto 48px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.controls-panel,
+.board-panel {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--ink-2);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+.controls-panel {
+    padding: 24px;
+}
+
+.panel-kicker {
+    display: inline-block;
+    color: var(--lime);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.controls-panel h2 {
+    margin: 6px 0 20px;
+    font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+    font-size: 26px;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--lilac);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.bet-row {
+    display: grid;
+    grid-template-columns: 1fr repeat(4, auto);
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.bet-row input,
+.select-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #10091f;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.chip-btn {
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #291442;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.chip-btn:hover {
+    border-color: var(--lime);
+    transform: translateY(-1px);
+}
+
+.select-input {
+    margin-bottom: 16px;
+    cursor: pointer;
+}
+
+.drop-btn {
+    width: 100%;
+    height: 48px;
+    margin-top: 4px;
+    border: none;
+    border-radius: 12px;
+    background: var(--lime);
+    color: #110a24;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(223, 255, 0, 0.24);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.drop-btn:hover:not(:disabled) {
+    background: #efff77;
+    transform: translateY(-2px);
+}
+
+.drop-btn:disabled {
+    background: var(--border);
+    color: #bfaad7;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.status-message {
+    min-height: 42px;
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #10091f;
+    border: 1px solid rgba(80, 49, 111, 0.7);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--lime);
+}
+
+.history-box {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(80, 49, 111, 0.6);
+}
+
+.history-title {
+    margin-bottom: 8px;
+    color: var(--lilac);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.history-tag {
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #10091f;
+    border: 1px solid var(--border);
+}
+
+.history-tag.win {
+    color: var(--lime);
+    border-color: rgba(223, 255, 0, 0.45);
+}
+
+.history-tag.loss {
+    color: var(--pink);
+    border-color: rgba(255, 98, 201, 0.45);
+}
+
+.board-panel {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(146, 63, 205, 0.24), transparent 45%),
+        #10091f;
+}
+
+#plinkoCanvas {
+    width: 100%;
+    max-width: 660px;
+    height: auto;
+    display: block;
+}
+
+.buckets-row {
+    width: 100%;
+    max-width: 640px;
+    display: grid;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.bucket {
+    padding: 8px 2px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 900;
+    color: #110a24;
+    background: var(--pink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bucket.edge {
+    background: var(--lime);
+}
+
+.bucket.mid {
+    background: #9b5de5;
+    color: #ffffff;
+}
+
+.bucket.hit {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 0 16px rgba(223, 255, 0, 0.75);
+}
+
+/* ===== Page d'accueil ===== */
+body.accueil-page {
+    min-height: 1408px;
+    margin: 0;
+    overflow-x: hidden;
+    color: #ffffff;
+    background: #110a24;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+body.accueil-page .site-header {
+    width: 100%;
+}
+
+body.accueil-page .top-banner {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    padding: 0 36px;
+    background: linear-gradient(90deg, #6f21d9 0%, #c527a1 100%);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+body.accueil-page .neon-line {
+    height: 3px;
+    background: linear-gradient(90deg, #dfff00 0%, #b849ff 46%, #ff32bb 100%);
+}
+
+body.accueil-page .main-header {
+    height: 113px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px;
+    border: none;
+    background: linear-gradient(90deg, #110a24 0%, #281044 100%);
+}
+
+body.accueil-page .brand {
+    display: flex;
+    flex-direction: column;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+body.accueil-page .brand-name {
+    height: 38px;
+    font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 38px;
+    letter-spacing: -1.5px;
+}
+
+body.accueil-page .brand-name span {
+    color: #dfff00;
+}
+
+body.accueil-page .brand-signature {
+    color: #c4a8eb;
+    font-size: 9px;
+    line-height: 14px;
+    letter-spacing: 2px;
+}
+
+body.accueil-page .nav-tabs {
+    height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    border: 1px solid #51326f;
+    border-radius: 14px;
+    background: #10091f;
+}
+
+body.accueil-page .nav-tabs a {
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: #e7ddf7;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+body.accueil-page .nav-tabs a:nth-child(1) { width: 134px; }
+body.accueil-page .nav-tabs a:nth-child(2) { width: 106px; }
+body.accueil-page .nav-tabs a:nth-child(3) { width: 114px; }
+
+body.accueil-page .nav-tabs a.active {
+    background: #dfff00;
+    color: #180d27;
+    box-shadow: 0 0 16px rgba(223, 255, 0, 0.24);
+}
+
+body.accueil-page .hero {
+    height: 518px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(129.96deg, #6920cb 3.9%, #8e27ed 50.8%, #c32aae 82%);
+}
+
+body.accueil-page .hero-content {
+    position: absolute;
+    z-index: 2;
+    left: 36px;
+    top: 38px;
+    width: 620px;
+}
+
+body.accueil-page .eyebrow {
+    width: 242px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 32px;
+    border-radius: 15px;
+    background: #110a24;
+    color: #dfff00;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+body.accueil-page .hero h1 {
+    margin: 0 0 30px;
+    color: #ffffff;
+    font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+    font-size: 64px;
+    line-height: 68px;
+    letter-spacing: -2px;
+}
+
+body.accueil-page .hero p {
+    margin: 0;
+    color: #ffffff;
+    font-size: 17px;
+    line-height: 26px;
+}
+
+body.accueil-page .hero-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+body.accueil-page .hero-actions a {
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+body.accueil-page .primary-btn {
+    width: 224px;
+    background: #dfff00;
+    color: #110a24;
+}
+
+body.accueil-page .secondary-btn {
+    width: 174px;
+    border: 1px solid #503169;
+    background: #1d112f;
+    color: #ffffff;
+}
+
+body.accueil-page .age-note {
+    margin-top: 24px;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 17px;
+}
+
+body.accueil-page .slot-visual {
+    width: 520px;
+    height: 390px;
+    position: absolute;
+    z-index: 1;
+    right: 36px;
+    top: 62px;
+    overflow: hidden;
+    border: 1px solid rgba(207, 140, 255, 0.5);
+    border-radius: 24px;
+    box-shadow: 0 24px 55px rgba(34, 5, 70, 0.32);
+}
+
+body.accueil-page .slot-visual img,
+body.accueil-page .card-visual img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+body.accueil-page .hero-tag {
+    position: absolute;
+    left: 22px;
+    top: 20px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    padding: 0 18px;
+    border-radius: 15px;
+    background: #110a24;
+    color: #dfff00;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+body.accueil-page .hero-caption {
+    position: absolute;
+    left: 26px;
+    bottom: 28px;
+    font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+body.accueil-page .games-section {
+    height: 484px;
+    position: relative;
+    margin: 40px 36px 0;
+}
+
+body.accueil-page .section-kicker {
+    margin: 0;
+    color: #dfff00;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+body.accueil-page .games-section h2 {
+    margin: 10px 0 32px;
+    font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+    font-size: 38px;
+    line-height: 46px;
+}
+
+body.accueil-page .catalog-link {
+    position: absolute;
+    right: 0;
+    top: 44px;
+    color: #c7b4df;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+body.accueil-page .game-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+body.accueil-page .game-card {
+    height: 380px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #503169;
+    border-radius: 16px;
+    background: #1d112f;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+body.accueil-page .card-visual {
+    height: 210px;
+    position: relative;
+    overflow: hidden;
+}
+
+body.accueil-page .card-tag {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    padding: 0 18px;
+    border-radius: 15px;
+    background: #110a24;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+body.accueil-page .slot-tag { color: #dfff00; }
+body.accueil-page .roulette-tag { color: #ff62c9; }
+
+body.accueil-page .card-name {
+    margin: 15px 24px 5px;
+    font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+    font-size: 26px;
+    line-height: 34px;
+}
+
+body.accueil-page .card-description {
+    margin: 0 24px;
+    color: #c7b4df;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+body.accueil-page .card-link {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    color: #dfff00;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+body.accueil-page .roulette-card .card-link { color: #ff62c9; }
+
+body.accueil-page .responsible {
+    height: 104px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin: 32px 36px 0;
+    padding: 24px;
+    border: 1px solid #503169;
+    border-radius: 16px;
+    background: #291442;
+}
+
+body.accueil-page .age-badge {
+    width: 58px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #dfff00;
+    color: #110a24;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+body.accueil-page .responsible h3 {
+    margin: 0 0 7px;
+    font-size: 22px;
+}
+
+body.accueil-page .responsible p {
+    margin: 0;
+    color: #c7b4df;
+    font-size: 13px;
+}
+
+body.accueil-page .signature {
+    margin: 36px 36px 0;
+    text-align: right;
+    color: #c7b4df;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 900px) {
+    body.accueil-page .main-header { height: auto; min-height: 113px; }
+    body.accueil-page .nav-tabs a { width: auto; padding: 0 14px; }
+    body.accueil-page .hero { height: auto; min-height: 518px; }
+    body.accueil-page .hero-content { width: 58%; }
+    body.accueil-page .slot-visual { width: 38%; }
+    body.accueil-page .games-section { height: auto; }
+}
+
+@media (max-width: 700px) {
+    body.accueil-page .main-header { min-height: 113px; flex-wrap: wrap; padding: 18px; }
+    body.accueil-page .nav-tabs { order: 3; width: 100%; }
+    body.accueil-page .nav-tabs a { flex: 1; }
+    body.accueil-page .hero { padding: 36px 18px; }
+    body.accueil-page .hero-content { position: relative; left: 0; top: 0; width: 100%; }
+    body.accueil-page .hero h1 { font-size: 48px; line-height: 52px; }
+    body.accueil-page .slot-visual { display: none; }
+    body.accueil-page .hero-actions { flex-wrap: wrap; }
+    body.accueil-page .games-section { height: auto; margin: 40px 18px 0; }
+    body.accueil-page .catalog-link { display: none; }
+    body.accueil-page .game-grid { grid-template-columns: 1fr; }
+    body.accueil-page .game-card { height: 360px; }
+    body.accueil-page .responsible { margin: 32px 18px 0; }
+    body.accueil-page .signature { margin: 36px 18px 24px; }
+}
+
+@media (max-width: 600px) {
+    body.casino-page .casino-container {
+        width: calc(100% - 24px);
+        padding: 22px 14px;
+    }
+
+    body.casino-page .slot-machine {
+        gap: 6px;
+        padding: 10px;
+    }
+
+    body.casino-page .reel { height: 78px; }
+
+    body.casino-page .spin-btn {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 1180px) {
+    body.menu-page .menu-grid {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.menu-page .menu-game-card,
+    body.menu-page .menu-card-visual,
+    body.menu-page .rules-box {
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    body.menu-page {
+        min-height: auto;
+    }
+
+    body.menu-page .main-header {
+        height: auto;
+        min-height: 113px;
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    body.menu-page .nav-tabs {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    body.menu-page .nav-tabs a {
+        width: auto !important;
+        flex: 1;
+    }
+
+    body.menu-page .menu-catalog {
+        padding: 24px 18px;
+    }
+
+    body.menu-page .menu-heading {
+        height: auto;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    body.menu-page .menu-heading h1 {
+        font-size: 32px;
+        line-height: 38px;
+    }
+
+    body.menu-page .game-count {
+        flex: 0 0 106px;
+    }
+
+    body.menu-page .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.menu-page .menu-game-card {
+        height: auto;
+    }
+
+    body.menu-page .menu-card-rules {
+        height: auto;
+        min-height: 220px;
+    }
+}

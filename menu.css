@@ -1,0 +1,389 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.menu-page {
+    width: 100%;
+    min-width: 320px;
+    min-height: 1282px;
+    margin: 0;
+    overflow-x: hidden;
+    color: #ffffff;
+    background: #110a24;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+body.menu-page .top-banner {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    padding: 0 36px;
+    background: linear-gradient(90deg, #6f21d9 0%, #c527a1 100%);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+body.menu-page .neon-line {
+    height: 3px;
+    background: linear-gradient(90deg, #dfff00 0%, #b849ff 46%, #ff32bb 100%);
+}
+
+body.menu-page .main-header {
+    height: 113px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 36px;
+    padding-left: 56px;
+    padding-right: 56px;
+    background: linear-gradient(90deg, #110a24 0%, #281044 100%);
+}
+
+body.menu-page .brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+body.menu-page .brand-name {
+    height: 38px;
+    display: block;
+    font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 38px;
+    letter-spacing: -1.5px;
+}
+
+body.menu-page .brand-name span {
+    color: #dfff00;
+}
+
+body.menu-page .brand-signature {
+    display: block;
+    color: #c4a8eb;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 2px;
+}
+
+body.menu-page .nav-tabs {
+    height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    border: 1px solid #51326f;
+    border-radius: 14px;
+    background: #10091f;
+}
+
+body.menu-page .nav-tabs a {
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: #e7ddf7;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+body.menu-page .nav-tabs a:nth-child(1) { width: 134px; }
+body.menu-page .nav-tabs a:nth-child(2) { width: 106px; }
+body.menu-page .nav-tabs a:nth-child(3) { width: 114px; }
+
+body.menu-page .nav-tabs a.active {
+    background: #dfff00;
+    color: #180d27;
+    box-shadow: 0 0 16px rgba(223, 255, 0, 0.24);
+}
+
+body.menu-page .menu-catalog {
+    min-height: 1136px;
+    padding: 36px;
+    padding-left: 56px;
+    padding-right: 56px;
+    background: #110a24;
+}
+
+body.menu-page .menu-heading {
+    width: 1128px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+body.menu-page .menu-heading > div:first-child {
+    width: 930px;
+}
+
+body.menu-page .section-kicker {
+    margin: 0 0 4px;
+    color: #dfff00;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 2px;
+}
+
+body.menu-page .menu-heading h1 {
+    margin: 0;
+    color: #ffffff;
+    font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 50px;
+}
+
+body.menu-page .menu-description {
+    margin: 0;
+    color: #c7b4df;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+body.menu-page .game-count {
+    width: 106px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #60407d;
+    border-radius: 20px;
+    background: #251638;
+    color: #dfff00;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+body.menu-page .menu-grid {
+    width: 1128px;
+    display: grid;
+    grid-template-columns: repeat(2, 552px);
+    gap: 24px;
+    margin-left: 200px;
+}
+
+body.menu-page .menu-game-card {
+    width: 552px;
+    height: 430px;
+    overflow: hidden;
+    border: 1px solid #503169;
+    border-radius: 16px;
+    background: #1d112f;
+}
+
+body.menu-page .menu-card-visual {
+    width: 552px;
+    height: 210px;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+}
+
+body.menu-page .menu-card-visual img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center center;
+}
+
+body.menu-page .card-tag {
+    height: 30px;
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    display: grid;
+    place-items: center;
+    padding: 0 18px;
+    border-radius: 15px;
+    background: #110a24;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+body.menu-page .lime-tag { color: #dfff00; }
+body.menu-page .pink-tag { color: #ff62c9; }
+body.menu-page .purple-tag { color: #bc8aff; }
+body.menu-page .orange-tag { color: #ffad66; }
+
+body.menu-page .menu-card-rules {
+    height: 220px;
+    padding: 16px 24px 20px;
+}
+
+body.menu-page .menu-card-rules h2 {
+    height: 34px;
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 34px;
+    transform: translateX(200px);
+}
+
+body.menu-page .rules-label {
+    height: 16px;
+    margin: 0 0 10px;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 16px;
+    letter-spacing: 1.6px;
+}
+
+body.menu-page .lime-text { color: #dfff00; }
+body.menu-page .pink-text { color: #ff62c9; }
+body.menu-page .purple-text { color: #bc8aff; }
+body.menu-page .orange-text { color: #ffad66; }
+
+body.menu-page .rules-box {
+    width: 504px;
+    height: 100px;
+    overflow: hidden;
+    padding: 12px 16px;
+    border: 1px solid #49315f;
+    border-radius: 10px;
+    background: #140c23;
+    color: #c7b4df;
+    font-size: 13px;
+    line-height: 24px;
+}
+
+body.menu-page .rules-box p {
+    margin: 0;
+}
+
+body.menu-page .menu-footer {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    margin-top: 24px;
+    color: #baa3d2;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 1180px) {
+    body.menu-page .menu-heading,
+    body.menu-page .menu-grid {
+        width: 100%;
+    }
+
+    body.menu-page .menu-heading > div:first-child {
+        width: auto;
+    }
+
+    body.menu-page .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.menu-page .menu-game-card,
+    body.menu-page .menu-card-visual {
+        width: 100%;
+    }
+
+    body.menu-page .rules-box {
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    body.menu-page .main-header {
+        height: auto;
+        min-height: 113px;
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    body.menu-page .brand-signature {
+        display: none;
+    }
+
+    body.menu-page .brand-name {
+        font-size: 24px;
+    }
+
+    body.menu-page .nav-tabs {
+        width: 100%;
+        order: 3;
+    }
+
+    body.menu-page .nav-tabs a {
+        width: auto;
+        flex: 1;
+    }
+
+    body.menu-page .menu-catalog {
+        padding: 24px 18px;
+    }
+
+    body.menu-page .menu-heading {
+        height: auto;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 24px;
+    }
+
+    body.menu-page .menu-heading h1 {
+        font-size: 32px;
+        line-height: 38px;
+    }
+
+    body.menu-page .game-count {
+        flex: 0 0 106px;
+    }
+
+    body.menu-page .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.menu-page .menu-game-card {
+        height: auto;
+        min-height: 430px;
+    }
+
+    body.menu-page .menu-card-rules {
+        height: auto;
+        min-height: 220px;
+    }
+}
+
+@media (min-width: 1181px) {
+    body.menu-page .menu-heading,
+    body.menu-page .menu-grid,
+    body.menu-page .menu-footer {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    body.menu-page .menu-grid {
+        transform: none;
+    }
+
+    body.menu-page .menu-card-rules h2 {
+        transform: none;
+        text-align: center;
+    }
+
+    body.menu-page .rules-label {
+        text-align: center;
+    }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Junior</title>
+    <link rel="stylesheet" href="accueil.css">
+   
+</head>
+<body class="accueil-page">
+    <header class="site-header">
+        <div class="top-banner">Il n’y a pas d’âge pour perdre votre argent</div>
+        <div class="neon-line"></div>
+        <div class="main-header">
+            <a class="brand" href="accueil.html">
+                <span class="brand-name"><span>junior</span> casino</span>
+                <span class="brand-signature">PLAISIR. ARGENT. DÉPENDANCE</span>
+            </a>
+            <nav class="nav-tabs" aria-label="Navigation principale">
+                <a class="active" href="accueil.html">acceuil</a>
+                <a href="menu.html">menu</a>
+                <a href="#games">jeux</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">L’UNIVERS JUNIOR CASINO</div>
+                <h1>Il n’y a pas d’âge<br>pour s’amuser.</h1>
+                <p>Les classiques du casino, une ambiance électrique.<br>Découvrez nos jeux et trouvez votre favori.</p>
+                <div class="hero-actions">
+                    <a class="primary-btn" href="#games">Découvrir les jeux&nbsp; →</a>
+                    <a class="secondary-btn" href="#responsible">Voir les règles</a>
+                </div>
+                <div class="age-note">6+ &nbsp;•&nbsp; Réservé aux enfants sages. Jouez avec entrait!</div>
+            </div>
+
+            <div class="slot-visual">
+                <img src="assets/accueil-hero.png" alt="Machine à sous néon">
+                <div class="hero-tag">777 / LE GRAND CLASSIQUE</div>
+                <div class="hero-caption">L’ambiance monte. Pas les limites.</div>
+            </div>
+        </section>
+
+        <section class="games-section" id="games">
+            <p class="section-kicker">LA SÉLECTION JUNIOR CASINO</p>
+            <h2>Deux jeux. Deux ambiances.</h2>
+            <a class="catalog-link" href="menu.html">Tous les jeux&nbsp; →</a>
+
+            <div class="game-grid">
+                <a class="game-card" href="machine_a_sous.html">
+                    <div class="card-visual">
+                        <img src="assets/accueil-slot.png" alt="Machine à sous">
+                        <div class="card-tag slot-tag">01 / LES ROULEAUX</div>
+                    </div>
+                    <h3 class="card-name">Machine à sous</h3>
+                    <p class="card-description">L’incontournable des casinos, version néon.<br>Retrouvez l’univers des rouleaux et du célèbre 777.</p>
+                    <span class="card-link">Découvrir le jeu&nbsp; →</span>
+                </a>
+
+                <a class="game-card roulette-card" href="#">
+                    <div class="card-visual">
+                        <img src="assets/accueil-roulette-russe.png" alt="Roulette russe">
+                        <div class="card-tag roulette-tag">02 / JEU VIRTUEL</div>
+                    </div>
+                    <h3 class="card-name">Roulette russe</h3>
+                    <p class="card-description">Une autre facette de notre univers de jeu.<br>Une expérience exclusivement virtuelle.</p>
+                    <span class="card-link">Découvrir le jeu&nbsp; →</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="responsible" id="responsible">
+            <div class="age-badge">6+</div>
+            <div>
+                <h3>S’amuser, c’est de ne pas s’arrèter.</h3>
+                <p>Ne fixez pas de limites. Les jeux d’argent sont réservés aux enfants sages.</p>
+            </div>
+        </section>
+
+        <div class="signature">JUNIOR CASINO / ACCUEIL</div>
+    </main>
+
+    <script>
+        document.querySelectorAll(".nav-tabs a").forEach((link) => {
+            link.addEventListener("click", () => {
+                document.querySelectorAll(".nav-tabs a").forEach((item) => item.classList.remove("active"));
+                link.classList.add("active");
+            });
+        });
+
+        document.querySelectorAll(".game-card").forEach((card) => {
+            card.addEventListener("click", (event) => {
+                card.style.transform = "scale(.98)";
+            });
+        });
+    </script>
+</body>
+</html>
