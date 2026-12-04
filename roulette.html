@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#110A24">
+	<title>Roulette | Junior Casino</title>
+	<link rel="stylesheet" href="roulette.css">
+	<script src="roulette.js" defer></script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="age-banner"><div>Il n’y a pas d’âge pour perdre votre argent</div></div>
+		<div class="topbar">
+			<a class="brand" href="#accueil" aria-label="Junior Casino, accueil">
+				<span class="brand-name"><span>junior</span> casino</span>
+				<small>PLAISIR. ARGENT. DÉPENDANCE</small>
+			</a>
+			<nav class="main-nav" aria-label="Navigation principale">
+				<a href="#accueil">accueil</a>
+				<a href="#menu">menu</a>
+				<a class="active" href="#roulette" aria-current="page">jeux</a>
+			</nav>
+		</div>
+	</header>
+
+	<main id="roulette">
+		<section class="game-heading" aria-labelledby="page-title">
+			<div>
+				<p class="eyebrow">TABLE EUROPÉENNE <span></span> 37 CASES</p>
+				<h1 id="page-title">La roulette</h1>
+			</div>
+			<p class="heading-note">La bille va bientôt s’arrêter.<br>À vous de choisir votre numéro.</p>
+		</section>
+
+		<section class="game-layout" aria-label="Jeu de roulette">
+			<div class="table-panel">
+				<div class="table-topline">
+					<div class="table-label"><span class="live-dot"></span> TABLE OUVERTE</div>
+					<div class="round-label">EUROPÉENNE <span>·</span> 0 UNIQUE</div>
+				</div>
+
+				<div class="wheel-stage">
+					<div class="wheel-halo" aria-hidden="true"></div>
+					<div class="wheel-frame">
+						<svg id="roulette-wheel" class="wheel-svg" viewBox="0 0 300 300" role="img" aria-label="Roue de roulette européenne"></svg>
+						<div class="ball-orbit" aria-hidden="true"><span class="roulette-ball"></span></div>
+					</div>
+					<div class="spin-message" id="spin-message" aria-live="polite">La table est à vous</div>
+				</div>
+
+				<div class="betting-area">
+					<div class="betting-caption">
+						<div><h2>Faites vos jeux</h2><p>Choisissez une valeur, puis sélectionnez vos mises.</p></div>
+						<div class="chip-picker" aria-label="Valeur du jeton">
+							<span class="chip-label">JETON</span>
+							<button class="chip selected" type="button" data-chip="1" aria-pressed="true">1</button>
+							<button class="chip" type="button" data-chip="5" aria-pressed="false">5</button>
+							<button class="chip" type="button" data-chip="25" aria-pressed="false">25</button>
+							<button class="chip" type="button" data-chip="100" aria-pressed="false">100</button>
+						</div>
+					</div>
+
+					<div class="number-board" aria-label="Misez sur un numéro">
+						<button class="number-cell green" type="button" data-bet="number:0" aria-label="Miser sur le 0">0</button>
+						<div class="number-grid" id="number-grid"></div>
+						<div class="column-bets" aria-label="Miser sur une colonne">
+							<button type="button" data-bet="column:3">2 à 1 <span>COLONNE 3</span></button>
+							<button type="button" data-bet="column:2">2 à 1 <span>COLONNE 2</span></button>
+							<button type="button" data-bet="column:1">2 à 1 <span>COLONNE 1</span></button>
+						</div>
+					</div>
+
+					<div class="outside-bets" aria-label="Mises extérieures">
+						<div class="outside-row dozen-bets">
+							<button type="button" data-bet="dozen:1">1re douzaine <span>2 à 1</span></button>
+							<button type="button" data-bet="dozen:2">2e douzaine <span>2 à 1</span></button>
+							<button type="button" data-bet="dozen:3">3e douzaine <span>2 à 1</span></button>
+						</div>
+						<div class="outside-row">
+							<button type="button" data-bet="half:low">1–18 <span>1 à 1</span></button>
+							<button type="button" data-bet="parity:odd">IMPAIR <span>1 à 1</span></button>
+							<button class="red-bet" type="button" data-bet="color:red" aria-label="Miser sur rouge"><span class="color-swatch"></span> ROUGE <span>1 à 1</span></button>
+							<button class="black-bet" type="button" data-bet="color:black" aria-label="Miser sur noir"><span class="color-swatch"></span> NOIR <span>1 à 1</span></button>
+							<button type="button" data-bet="parity:even">PAIR <span>1 à 1</span></button>
+							<button type="button" data-bet="half:high">19–36 <span>1 à 1</span></button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<aside class="side-panel" aria-label="Votre partie">
+				<div class="balance-block">
+					<span class="eyebrow">VOTRE SOLDE</span>
+					<div class="balance-value"><span class="coin-icon" aria-hidden="true">✦</span><strong id="balance">1 000</strong><small>jetons</small></div>
+					<div class="balance-rule"></div>
+					<div class="balance-meta"><span>Mise sur la table</span><strong id="wager-total">0 jeton</strong></div>
+				</div>
+
+				<div class="slip-block">
+					<div class="slip-heading"><h2>Vos mises</h2><span id="bet-count">0</span></div>
+					<ul class="bet-list" id="bet-list" aria-live="polite"><li class="empty-slip">Aucune mise pour l’instant</li></ul>
+					<div class="slip-actions">
+						<button class="clear-button" id="clear-bets" type="button" disabled>Effacer</button>
+						<button class="spin-button" id="spin-button" type="button" disabled><span class="spin-icon" aria-hidden="true">↻</span> Lancer la bille</button>
+					</div>
+					<p class="last-result" id="last-result">Le résultat du dernier tour apparaîtra ici.</p>
+				</div>
+
+				<div class="payout-block">
+					<h3>PAIEMENTS</h3>
+					<div><span>Numéro plein</span><strong>35 à 1</strong></div>
+					<div><span>Douzaine · colonne</span><strong>2 à 1</strong></div>
+					<div><span>Rouge/noir · pair/impair</span><strong>1 à 1</strong></div>
+				</div>
+				<p class="demo-note">Partie de démonstration · aucun argent réel</p>
+			</aside>
+		</section>
+	</main>
+	<footer><span>JUNIOR CASINO</span><span>NOS JEUX / ROULETTE</span></footer>
+</body>
+</html>
