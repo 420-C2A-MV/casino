@@ -1,16 +1,22 @@
 const symbols = ["🍒", "🍋", "🔔", "⭐", "💎", "7️⃣"];
-        let balance = 100;
+        let balance = window.CoinBank.get();
         const costPerSpin = 10;
 
+        function updateBalance() {
+            balance = window.CoinBank.get();
+            document.getElementById("balance").innerText = balance;
+        }
+
         function spin() {
+            balance = window.CoinBank.get();
             if (balance < costPerSpin) {
                 document.getElementById("message").innerText = "❌ Vous n'avez plus assez de jetons !";
                 document.getElementById("message").style.color = "#ff4d4d";
                 return;
             }
 
-            balance -= costPerSpin;
-            document.getElementById("balance").innerText = balance;
+            balance = window.CoinBank.add(-costPerSpin);
+            updateBalance();
             
             const btn = document.getElementById("spinBtn");
             btn.disabled = true;
@@ -68,14 +74,14 @@ const symbols = ["🍒", "🍋", "🔔", "⭐", "💎", "7️⃣"];
                 let winAmount = 100;
                 if (s1 === "7️⃣" || s1 === "💎") winAmount = 300; // Gros lot pour les symboles rares
                 
-                balance += winAmount;
-                document.getElementById("balance").innerText = balance;
+                balance = window.CoinBank.add(winAmount);
+                updateBalance();
                 msg.innerText = `🎉 JACKPOT ! Vous gagnez ${winAmount} jetons !`;
                 msg.style.color = "#4cd137";
             } else if (hasFourMatching) {
                 const winAmount = 50;
-                balance += winAmount;
-                document.getElementById("balance").innerText = balance;
+                balance = window.CoinBank.add(winAmount);
+                updateBalance();
                 msg.innerText = `🎉 4 symboles identiques ! Vous gagnez ${winAmount} jetons !`;
                 msg.style.color = "#4cd137";
             
@@ -84,3 +90,7 @@ const symbols = ["🍒", "🍋", "🔔", "⭐", "💎", "7️⃣"];
                 msg.style.color = "#ff5252";
             }
         }
+
+        window.addEventListener("storage", (event) => {
+            if (event.key === window.CoinBank.key) updateBalance();
+        });

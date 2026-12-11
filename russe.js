@@ -9,7 +9,7 @@ const startButton = document.querySelector("#start-button");
 const shootSelfButton = document.querySelector("#shoot-self");
 const shootBotButton = document.querySelector("#shoot-bot");
 
-let balance = 1000;
+let balance = window.CoinBank.get();
 let selectedWager = 10;
 let wager = 0;
 let round = 0;
@@ -74,6 +74,7 @@ function addEvent(text) {
 }
 
 function render() {
+  balance = window.CoinBank.get();
 	balanceElement.textContent = formatAmount(balance);
 	wagerElement.textContent = `${formatAmount(wager)} ${wager === 1 ? "jeton" : "jetons"}`;
 	roundElement.textContent = round === 0 ? "—" : String(round);
@@ -90,8 +91,9 @@ function render() {
 }
 
 function startGame() {
+	balance = window.CoinBank.get();
 	if (gameActive || balance < selectedWager) return;
-	balance -= selectedWager;
+	balance = window.CoinBank.add(-selectedWager);
 	wager = selectedWager;
 	round = 1;
 	playerChambers = makeChambers();
@@ -122,7 +124,7 @@ function endGame(playerWon, reason) {
 	gameActive = false;
 	botPlaying = false;
 	if (playerWon) {
-		balance += wager * 2;
+		balance = window.CoinBank.add(wager * 2);
 		messageElement.textContent = `Vous gagnez ${formatAmount(wager * 2)} jetons`;
 		addEvent(`<strong>Victoire !</strong> ${reason}`);
 	} else {
@@ -218,6 +220,9 @@ function botTurn() {
 shootSelfButton.addEventListener("click", () => firePlayer("self"));
 shootBotButton.addEventListener("click", () => firePlayer("bot"));
 startButton.addEventListener("click", startGame);
+window.addEventListener("storage", (event) => {
+	if (event.key === window.CoinBank.key) render();
+});
 
 document.querySelectorAll("[data-bet]").forEach((button) => {
 	button.addEventListener("click", () => {

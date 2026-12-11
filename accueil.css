@@ -498,7 +498,8 @@ body.accueil-page .hero-actions {
     margin-top: 30px;
 }
 
-body.accueil-page .hero-actions a {
+body.accueil-page .hero-actions a,
+body.accueil-page .hero-actions .coins-btn {
     height: 48px;
     display: grid;
     place-items: center;
@@ -506,6 +507,24 @@ body.accueil-page .hero-actions a {
     text-decoration: none;
     font-size: 14px;
     font-weight: 700;
+}
+
+body.accueil-page .hero-actions .coins-btn {
+    width: 160px;
+    border: 0;
+    background: #ff62c9;
+    color: #110a24;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+body.accueil-page .hero-actions .coins-btn:hover {
+    background: #ff8cda;
+}
+
+body.accueil-page .hero-actions .coins-btn:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
 }
 
 body.accueil-page .primary-btn {
@@ -826,4 +845,20 @@ body.accueil-page .signature {
         height: auto;
         min-height: 220px;
     }
+}
+
+body.accueil-page .home-wallet {
+    margin-top: 12px;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+body.accueil-page .home-wallet strong {
+    color: #dfff00;
+}
+
+body.accueil-page #coin-feedback {
+    margin-left: 8px;
+    color: #dfff00;
+    font-weight: 700;
 }

@@ -1,8 +1,9 @@
 const symbols = ["🍒", "🍋", "🔔", "⭐", "💎", "7️⃣"];
-        let balance = 100;
+        let balance = window.CoinBank.get();
         const costPerSpin = 10;
 
         function updateDisplayedBalance() {
+            balance = window.CoinBank.get();
             const mainBalance = document.getElementById("mainBalance");
             if (mainBalance) mainBalance.innerText = balance;
 
@@ -11,13 +12,14 @@ const symbols = ["🍒", "🍋", "🔔", "⭐", "💎", "7️⃣"];
         }
 
         function spin() {
+            balance = window.CoinBank.get();
             if (balance < costPerSpin) {
                 document.getElementById("message").innerText = "❌ Vous n'avez plus assez de jetons !";
                 document.getElementById("message").style.color = "#ff4d4d";
                 return;
             }
 
-            balance -= costPerSpin;
+            balance = window.CoinBank.add(-costPerSpin);
             updateDisplayedBalance();
 
             const btn = document.getElementById("spinBtn");
@@ -76,13 +78,13 @@ const symbols = ["🍒", "🍋", "🔔", "⭐", "💎", "7️⃣"];
                 let winAmount = 100;
                 if (s1 === "7️⃣" || s1 === "💎") winAmount = 500; // Gros lot pour les symboles rares
                 
-                balance += winAmount;
+                balance = window.CoinBank.add(winAmount);
                 updateDisplayedBalance();
                 msg.innerText = `🎉 JACKPOT ! Vous gagnez ${winAmount} jetons !`;
                 msg.style.color = "#4cd137";
             } else if (hasFourMatching) {
                 const winAmount = 105;
-                balance += winAmount;
+                balance = window.CoinBank.add(winAmount);
                 updateDisplayedBalance();
                 msg.innerText = `🎉 4 symboles identiques ! Vous gagnez ${winAmount} jetons !`;
                 msg.style.color = "#4cd137";
@@ -91,7 +93,7 @@ const symbols = ["🍒", "🍋", "🔔", "⭐", "💎", "7️⃣"];
                 reels.filter((reelSymbol) => reelSymbol === symbol).length >= 3
             )) {
                 const winAmount = 15;
-                balance += winAmount;
+                balance = window.CoinBank.add(winAmount);
                 updateDisplayedBalance();
                 msg.innerText = `🎉 3 symboles identiques ! Vous gagnez ${winAmount} jetons !`;
                 msg.style.color = "#4cd137";
@@ -100,3 +102,7 @@ const symbols = ["🍒", "🍋", "🔔", "⭐", "💎", "7️⃣"];
                 msg.style.color = "#ff5252";
             }
         }
+
+        window.addEventListener("storage", (event) => {
+            if (event.key === window.CoinBank.key) updateDisplayedBalance();
+        });

@@ -33,7 +33,9 @@
                 <div class="hero-actions">
                     <a class="primary-btn" href="menu.html">Découvrir les jeux&nbsp; →</a>
                     <a class="secondary-btn" href="menu.html">Voir les règles</a>
+                    <button class="coins-btn" id="give-coins" type="button">+ 100 coins</button>
                 </div>
+                <p class="home-wallet">Solde partagé : <strong id="home-balance">150</strong> coins <span id="coin-feedback" role="status" aria-live="polite"></span></p>
                 <div class="age-note">6+ &nbsp;•&nbsp; Réservé aux enfants sages. Jouez avec entrait!</div>
             </div>
 
@@ -83,7 +85,27 @@
         <div class="signature">JUNIOR CASINO / ACCUEIL</div>
     </main>
 
+    <script src="coins.js"></script>
     <script>
+        const homeBalance = document.querySelector("#home-balance");
+        const coinFeedback = document.querySelector("#coin-feedback");
+
+        function updateHomeBalance() {
+            homeBalance.textContent = new Intl.NumberFormat("fr-CA").format(window.CoinBank.get());
+        }
+
+        document.querySelector("#give-coins").addEventListener("click", () => {
+            const balance = window.CoinBank.add(100);
+            homeBalance.textContent = new Intl.NumberFormat("fr-CA").format(balance);
+            coinFeedback.textContent = "100 coins ajoutés !";
+        });
+
+        window.addEventListener("storage", (event) => {
+            if (event.key === window.CoinBank.key) updateHomeBalance();
+        });
+
+        updateHomeBalance();
+
         document.querySelectorAll(".nav-tabs a").forEach((link) => {
             link.addEventListener("click", () => {
                 document.querySelectorAll(".nav-tabs a").forEach((item) => item.classList.remove("active"));

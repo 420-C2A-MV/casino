@@ -32,7 +32,7 @@ const historyList = document.getElementById("historyList");
 const canvas = document.getElementById("plinkoCanvas");
 const ctx = canvas.getContext("2d");
 
-let balance = 1000;
+let balance = window.CoinBank.get();
 let pegs = [];
 let balls = [];
 let bucketBounds = [];
@@ -50,6 +50,7 @@ function getCurrentMultipliers() {
 }
 
 function updateBalanceDisplay() {
+    balance = window.CoinBank.get();
     balanceEl.textContent = balance.toFixed(0);
 }
 
@@ -146,6 +147,7 @@ function addHistoryEntry(bet, mult, payout) {
 }
 
 function spawnBall() {
+    balance = window.CoinBank.get();
     const rawBet = Number(betInput.value);
     const bet = Math.floor(rawBet);
 
@@ -159,7 +161,7 @@ function spawnBall() {
         return;
     }
 
-    balance -= bet;
+    balance = window.CoinBank.add(-bet);
     updateBalanceDisplay();
     betInput.value = String(Math.min(bet, Math.max(10, balance)));
 
@@ -195,7 +197,7 @@ function settleBall(ball) {
     }
 
     const payout = Math.round(ball.bet * chosen.multiplier);
-    balance += payout;
+    balance = window.CoinBank.add(payout);
     updateBalanceDisplay();
     highlightBucket(chosen.index);
     addHistoryEntry(ball.bet, chosen.multiplier, payout);
@@ -325,6 +327,9 @@ document.querySelectorAll(".chip-btn").forEach((btn) => {
 rowsSelect.addEventListener("change", buildBoard);
 riskSelect.addEventListener("change", buildBoard);
 dropBtn.addEventListener("click", spawnBall);
+window.addEventListener("storage", (event) => {
+    if (event.key === window.CoinBank.key) updateBalanceDisplay();
+});
 
 updateBalanceDisplay();
 buildBoard();
