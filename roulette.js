@@ -10,7 +10,7 @@ const ballOrbit = document.querySelector(".ball-orbit");
 const spinMessage = document.querySelector("#spin-message");
 const lastResult = document.querySelector("#last-result");
 
-let balance = 1000;
+let balance = window.CoinBank.get();
 let selectedChip = 1;
 let bets = new Map();
 let spinning = false;
@@ -130,6 +130,7 @@ function drawNumberGrid() {
 }
 
 function render() {
+  balance = window.CoinBank.get();
   balanceElement.textContent = formatAmount(balance);
   const wagerTotal = [...bets.values()].reduce((sum, amount) => sum + amount, 0);
   totalElement.textContent = `${formatAmount(wagerTotal)} ${wagerTotal === 1 ? "jeton" : "jetons"}`;
@@ -170,8 +171,9 @@ function render() {
 }
 
 function placeBet(key) {
+  balance = window.CoinBank.get();
   if (spinning || balance < selectedChip) return;
-  balance -= selectedChip;
+  balance = window.CoinBank.add(-selectedChip);
   bets.set(key, (bets.get(key) || 0) + selectedChip);
   spinMessage.textContent = "Mise ajoutée à la table";
   render();
@@ -179,7 +181,7 @@ function placeBet(key) {
 
 function clearBets() {
   if (spinning) return;
-  for (const amount of bets.values()) balance += amount;
+  balance = window.CoinBank.add([...bets.values()].reduce((sum, amount) => sum + amount, 0));
   bets.clear();
   spinMessage.textContent = "La table est à vous";
   render();
@@ -250,7 +252,7 @@ function spin() {
         winningBets.push(formatBet(key));
       }
     }
-    balance += returned;
+    balance = window.CoinBank.add(returned);
     bets.clear();
     spinning = false;
     if (ballAnimationFrame) {
@@ -285,6 +287,9 @@ document.querySelectorAll("[data-chip]").forEach((button) => {
 
 clearButton.addEventListener("click", clearBets);
 spinButton.addEventListener("click", spin);
+window.addEventListener("storage", (event) => {
+  if (event.key === window.CoinBank.key) render();
+});
 drawWheel();
 drawNumberGrid();
 document.querySelectorAll("[data-bet]").forEach((button) => {
